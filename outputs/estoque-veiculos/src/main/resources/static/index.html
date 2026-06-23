@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoStock | Estoque de Veículos</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <div>
+        <span class="eyebrow">GESTÃO AUTOMOTIVA</span>
+        <h1>AutoStock</h1>
+        <p>Controle simples e confiável do estoque de veículos.</p>
+    </div>
+    <div class="counter"><strong id="vehicle-count">0</strong><span>veículos encontrados</span></div>
+</header>
+
+<main>
+    <section class="panel setup-panel">
+        <div class="section-title">
+            <div><span class="step">01</span><h2>Catálogo</h2></div>
+            <p>Cadastre primeiro as marcas e seus modelos.</p>
+        </div>
+        <div class="setup-grid">
+            <form id="brand-form" class="compact-form">
+                <input id="brand-id" type="hidden">
+                <label for="brand-name">Marca</label>
+                <div class="inline-fields">
+                    <input id="brand-name" maxlength="80" placeholder="Ex.: Toyota" required>
+                    <button type="submit">Salvar</button>
+                    <button type="button" class="ghost hidden" id="cancel-brand">Cancelar</button>
+                </div>
+                <div id="brand-list" class="chips"></div>
+            </form>
+
+            <form id="model-form" class="compact-form">
+                <input id="model-id" type="hidden">
+                <label for="model-name">Modelo</label>
+                <div class="inline-fields model-fields">
+                    <select id="model-brand" required><option value="">Marca</option></select>
+                    <input id="model-name" maxlength="100" placeholder="Ex.: Corolla" required>
+                    <button type="submit">Salvar</button>
+                    <button type="button" class="ghost hidden" id="cancel-model">Cancelar</button>
+                </div>
+                <div id="model-list" class="chips"></div>
+            </form>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-title">
+            <div><span class="step">02</span><h2 id="vehicle-form-title">Novo veículo</h2></div>
+            <p>Preencha os dados para incluir um item no estoque.</p>
+        </div>
+        <form id="vehicle-form" class="vehicle-form">
+            <input id="vehicle-id" type="hidden">
+            <label>Marca<select id="vehicle-brand" required><option value="">Selecione</option></select></label>
+            <label>Modelo<select id="vehicle-model" required><option value="">Selecione a marca</option></select></label>
+            <label>Ano<input id="vehicle-year" type="number" min="1886" max="2100" required></label>
+            <label>Cor<input id="vehicle-color" maxlength="40" required></label>
+            <label>Preço (R$)<input id="vehicle-price" type="number" min="0.01" step="0.01" required></label>
+            <label>Quilometragem<input id="vehicle-mileage" type="number" min="0" required></label>
+            <label>Status
+                <select id="vehicle-status" required>
+                    <option value="AVAILABLE">Disponível</option>
+                    <option value="RESERVED">Reservado</option>
+                    <option value="SOLD">Vendido</option>
+                    <option value="DISCONTINUED">Descontinuado</option>
+                </select>
+            </label>
+            <div class="form-actions">
+                <button type="submit">Salvar veículo</button>
+                <button type="button" class="ghost hidden" id="cancel-vehicle">Cancelar edição</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="section-title">
+            <div><span class="step">03</span><h2>Estoque</h2></div>
+            <button type="button" class="ghost" id="clear-filters">Limpar filtros</button>
+        </div>
+        <form id="filter-form" class="filters">
+            <select id="filter-brand"><option value="">Todas as marcas</option></select>
+            <select id="filter-model"><option value="">Todos os modelos</option></select>
+            <input id="filter-year" type="number" min="1886" max="2100" placeholder="Ano">
+            <input id="filter-min-price" type="number" min="0" step="0.01" placeholder="Preço mínimo">
+            <input id="filter-max-price" type="number" min="0" step="0.01" placeholder="Preço máximo">
+            <select id="filter-status">
+                <option value="">Todos os status</option>
+                <option value="AVAILABLE">Disponível</option>
+                <option value="RESERVED">Reservado</option>
+                <option value="SOLD">Vendido</option>
+                <option value="DISCONTINUED">Descontinuado</option>
+            </select>
+            <button type="submit">Filtrar</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Veículo</th><th>Ano</th><th>Cor</th><th>Preço</th><th>KM</th><th>Status</th><th>Ações</th></tr></thead>
+                <tbody id="vehicle-table"></tbody>
+            </table>
+            <div id="empty-state" class="empty hidden">Nenhum veículo encontrado.</div>
+        </div>
+    </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

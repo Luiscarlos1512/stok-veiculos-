@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AutoStock (MySQL - Docker)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="ACTIVE_PROFILES" value="mysql" />
+    <module name="estoque-veiculos" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="br.com.estoque.EstoqueVeiculosApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

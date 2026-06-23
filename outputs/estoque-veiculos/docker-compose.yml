@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: estoque-veiculos-mysql
+    environment:
+      MYSQL_DATABASE: vehicle_inventory
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: autostock
+      MYSQL_PASSWORD: autostock
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  mysql_data:
